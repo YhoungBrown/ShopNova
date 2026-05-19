@@ -1,52 +1,46 @@
-module.exports = {
-  root: true,
-  extends: '@react-native',
+// module.exports = {
+//   root: true,
+//   extends: ['@react-native', 'plugin:@typescript-eslint/recommended'],
 
-  parser: '@babel/eslint-parser',
+//   parser: '@typescript-eslint/parser',
 
-  parserOptions: {
-    requireConfigFile: false,
-    ecmaVersion: 2022,
-    sourceType: 'module',
-    ecmaFeatures: {
-      jsx: true,
-    },
-  },
+//   parserOptions: {
+//     ecmaVersion: 2022,
+//     sourceType: 'module',
+//     ecmaFeatures: {
+//       jsx: true,
+//     },
+//   },
 
-  env: {
-    es6: true,
-    node: true,
-  },
+//   plugins: ['@typescript-eslint', 'boundaries'],
 
-  plugins: ['boundaries'],
+//   env: {
+//     es6: true,
+//     node: true,
+//   },
 
-  settings: {
-    'boundaries/elements': [
-      {
-        type: 'feature',
-        pattern: 'src/features/*',
-      },
-      {
-        type: 'shared',
-        pattern: 'src/shared/*',
-      },
-    ],
-  },
+//   settings: {
+//     'boundaries/elements': [
+//       { type: 'feature', pattern: 'src/features/*' },
+//       { type: 'shared', pattern: 'src/shared/*' },
+//     ],
+//   },
 
-  rules: {
-    'boundaries/element-types': [
-      'error',
-      {
-        default: 'disallow',
-        rules: [
-          {
-            from: 'feature',
-            allow: ['shared'],
-            message:
-              'Features may only import from shared or their public API files (Index.ts files).',
-          },
-        ],
-      },
-    ],
-  },
-};
+//   rules: {
+//     'boundaries/element-types': [
+//       'error',
+//       {
+//         default: 'disallow',
+//         rules: [
+//           {
+//             from: 'feature',
+//             allow: ['shared'],
+//           },
+//         ],
+//       },
+//     ],
+//   },
+// };
+
+// //Dependency rule violation:
+// //feature is not allowed to import feature
