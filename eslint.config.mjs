@@ -103,6 +103,12 @@ export default tseslint.config(
       'ios/**',
       '.bundle/**',
       'vendor/**',
+
+      // config files
+      '.prettierrc.js',
+      'babel.config.js',
+      'jest.config.js',
+      'metro.config.js',
     ],
   },
 );
