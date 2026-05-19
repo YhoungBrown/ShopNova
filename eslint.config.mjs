@@ -54,8 +54,8 @@ export default tseslint.config(
     rules: {
       'react-hooks/rules-of-hooks': 'error',
       'react-hooks/exhaustive-deps': 'warn',
-
-      'boundaries/element-types': [
+      //'boundaries/element-types'
+      'boundaries/dependencies': [
         'error',
         {
           default: 'disallow',

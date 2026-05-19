@@ -1,5 +1,4 @@
-import { View, StyleSheet } from 'react-native';
-import React from 'react';
+import { View } from 'react-native';
 import FormInput from '../../../../shared/components/atoms/FormInput';
 
 type LoginProps = {
@@ -67,4 +66,4 @@ const AuthFormInput = (props: Props) => {
 
 export default AuthFormInput;
 
-const styles = StyleSheet.create({});
+//const styles = StyleSheet.create({});
