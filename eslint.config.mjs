@@ -79,7 +79,6 @@ export default tseslint.config(
             {
               from: 'feature-internal',
               allow: ['feature-internal'],
-              same: true,
               message:
                 'Internal imports are allowed only within the same feature.',
             },
@@ -88,7 +87,6 @@ export default tseslint.config(
             {
               from: ['feature-public'],
               allow: ['feature-internal'],
-              same: true,
               message:
                 'Public APIs can only expose modules from their own feature.',
             },
