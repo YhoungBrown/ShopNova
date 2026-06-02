@@ -59,9 +59,6 @@ const SignUpScreen = () => {
         <Text style={styles.bottomText}>
           Go back to <Text style={styles.loginText}>LogIn</Text> Screen
         </Text>
-        <Text style={styles.bottomText}>
-          Go back to <Text style={styles.loginText}>Testing Out</Text> Screen
-        </Text>
       </TouchableOpacity>
     </View>
   );
