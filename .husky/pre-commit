@@ -1,1 +1,1 @@
-npx lint-staged {staged_files}
+npx lint-staged

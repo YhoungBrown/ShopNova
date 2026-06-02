@@ -3,6 +3,7 @@ import tseslint from 'typescript-eslint';
 import reactPlugin from 'eslint-plugin-react';
 import reactHooksPlugin from 'eslint-plugin-react-hooks';
 import boundaries from 'eslint-plugin-boundaries';
+import eslintConfigPrettier from 'eslint-config-prettier';
 
 export default tseslint.config(
   js.configs.recommended,
@@ -173,4 +174,6 @@ export default tseslint.config(
       'metro.config.js',
     ],
   },
+
+  eslintConfigPrettier,
 );
