@@ -1,6 +1,10 @@
 import { View, Text } from 'react-native';
 import React from 'react';
 
+export const tryingOut = () => {
+  'This is testing';
+};
+
 const CartScreen = () => {
   return (
     <View>

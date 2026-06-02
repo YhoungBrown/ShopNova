@@ -32,21 +32,41 @@ export default tseslint.config(
         version: 'detect',
       },
 
+      'import/resolver': {
+        node: {
+          extensions: ['.js', '.jsx', '.ts', '.tsx', '.json'],
+        },
+      },
+
       'boundaries/elements': [
+        // Must be first so index files are classified as public API,not as internal files of the feature folder.
         {
           type: 'feature-public',
-          pattern: 'src/features/*/index.{ts,tsx,js,jsx}',
+          mode: 'file',
+          pattern: 'src/feature/*/index.*',
           capture: ['featureName'],
         },
+
         {
           type: 'feature-internal',
-          pattern: 'src/features/*/**',
-          mode: 'full',
+          pattern: 'src/feature/*',
+          mode: 'folder',
           capture: ['featureName'],
         },
+
         {
           type: 'shared',
           pattern: 'src/shared/**',
+        },
+
+        {
+          type: 'navigation',
+          pattern: 'src/navigation/**',
+        },
+
+        {
+          type: 'redux',
+          pattern: 'src/Redux/**',
         },
       ],
     },
@@ -54,41 +74,83 @@ export default tseslint.config(
     rules: {
       'react-hooks/rules-of-hooks': 'error',
       'react-hooks/exhaustive-deps': 'warn',
-      //'boundaries/element-types'
+      'boundaries/no-unknown': 'error',
+
       'boundaries/dependencies': [
         'error',
         {
           default: 'disallow',
 
           rules: [
-            // shared can be used everywhere
+            // Shared and navigation modules can be imported by any element.
             {
-              from: ['feature-internal'],
-              allow: ['shared'],
+              from: { type: '*' },
+              allow: {
+                to: [
+                  { type: 'shared' },
+                  { type: 'navigation' },
+                  { type: 'redux' },
+                ],
+              },
             },
 
-            // features can import OTHER features ONLY through index.ts
+            // Navigation can import from feature public APIs.
             {
-              from: ['feature-internal'],
-              allow: ['feature-public'],
-              message:
-                'Features cannot import another feature directly. Use the public API (index.ts).',
+              from: { type: 'navigation' },
+              allow: { to: { type: 'feature-public' } },
             },
 
-            // internal feature files can import within same feature
+            // Within the same feature, internal files can import each other freely.
             {
-              from: 'feature-internal',
-              allow: ['feature-internal'],
-              message:
-                'Internal imports are allowed only within the same feature.',
+              from: { type: 'feature-internal' },
+              allow: {
+                to: {
+                  type: 'feature-internal',
+                  captured: {
+                    featureName: '{{from.captured.featureName}}',
+                  },
+                },
+              },
             },
 
-            //public api files can import from their own feature files only
+            // Different feature internals forbidden
             {
-              from: ['feature-public'],
-              allow: ['feature-internal'],
+              from: { type: 'feature-internal' },
+              disallow: {
+                to: {
+                  type: 'feature-internal',
+                  captured: {
+                    featureName: '!{{from.captured.featureName}}',
+                  },
+                },
+              },
               message:
-                'Public APIs can only expose modules from their own feature.',
+                'Architecture violation: features may depend on other features only through their public API. Feature "{{from.captured.featureName}}" cannot import internal files from feature "{{to.captured.featureName}}". Replace the deep import with an import from src/feature/{{to.captured.featureName}}/index.ts',
+            },
+
+            // A feature can only import from another feature through its public API (index.ts).
+            {
+              from: { type: 'feature-internal' },
+              allow: { to: { type: 'feature-public' } },
+            },
+
+            // Public API files can import their own feature's internals to re-export them.
+            {
+              from: { type: 'feature-public' },
+              allow: {
+                to: {
+                  type: 'feature-internal',
+                  captured: {
+                    featureName: '{{from.captured.featureName}}',
+                  },
+                },
+              },
+            },
+
+            // Public API files can import from other features' public APIs.
+            {
+              from: { type: 'feature-public' },
+              allow: { to: { type: 'feature-public' } },
             },
           ],
         },
